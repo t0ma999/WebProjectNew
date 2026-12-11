@@ -14,7 +14,37 @@
         <h1>Кулинарная книга</h1>
         <p>Рецепты на каждый день</p>
     </header>
-    <main>
+    <section id="auth-section" class="auth-section" aria-label="Авторизация">
+        <div id="auth-tabs" class="auth-tabs">
+            <button id="show-login" type="button" class="auth-tab active">Вход</button>
+            <button id="show-register" type="button" class="auth-tab">Регистрация</button>
+        </div>
+        <form id="login-form" class="auth-form">
+            <h2>Вход в кулинарную книгу</h2>
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+            <label for="login-password">Пароль</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Войти</button>
+            <p id="login-message" class="auth-message" role="status"></p>
+        </form>
+        <form id="register-form" class="auth-form" hidden>
+            <h2>Создание аккаунта</h2>
+            <label for="register-name">Имя</label>
+            <input id="register-name" name="name" autocomplete="name" required maxlength="80">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="register-password">Пароль</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <button type="submit">Создать аккаунт</button>
+            <p id="register-message" class="auth-message" role="status"></p>
+        </form>
+    </section>
+    <div id="user-panel" class="user-panel" hidden>
+        <span id="user-name"></span>
+        <button id="logout-button" type="button">Выйти</button>
+    </div>
+    <main id="app-content" hidden>
         <section aria-labelledby="search-title">
             <h2 id="search-title">Найти рецепт</h2>
             <label for="search">Название</label>

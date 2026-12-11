@@ -27,6 +27,7 @@ import {
 } from "./api.js";
 import { withRetry } from "./retry.js";
 import { addRecentRecipe, getRecentRecipes } from "./recent.js";
+import { initAuth } from "./auth.js";
 
 let editingRecipeId: string | null = null;
 let state: LoadState = { status: "loading" };
@@ -431,4 +432,6 @@ async function init(): Promise<void> {
     }
 }
 
-void init();
+initAuth(() => {
+    void init();
+});

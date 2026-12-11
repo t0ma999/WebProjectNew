@@ -6,6 +6,7 @@ import { assertNever, errorMessage } from "./state.js";
 import { createRecipeOnServer, deleteRecipeFromServer, fetchRecipes, setFavorite, updateRecipeOnServer } from "./api.js";
 import { withRetry } from "./retry.js";
 import { addRecentRecipe, getRecentRecipes } from "./recent.js";
+import { initAuth } from "./auth.js";
 let editingRecipeId = null;
 let state = { status: "loading" };
 let editFormDirty = false;
@@ -419,5 +420,7 @@ async function init() {
         setState({ status: "error", message: errorMessage(error) });
     }
 }
-void init();
+initAuth(() => {
+    void init();
+});
 //# sourceMappingURL=main.js.map

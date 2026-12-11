@@ -65,4 +65,45 @@ export async function ensureDatabase() {
   if (!Array.isArray(reviewColumns) || reviewColumns.length === 0) {
     await pool.execute("ALTER TABLE recipes ADD COLUMN reviews JSON");
   }
+
+  await pool.execute(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(80) NOT NULL,
+      email VARCHAR(254) NOT NULL UNIQUE,
+      password_hash VARCHAR(255) NOT NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
+  const [userIdColumns] = await pool.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'recipes' AND COLUMN_NAME = 'user_id'",
+    [dbConfig.database]
+  );
+  if (!Array.isArray(userIdColumns) || userIdColumns.length === 0) {
+    await pool.execute("ALTER TABLE recipes ADD COLUMN user_id INT NULL");
+  }
+
+  const [indexes] = await pool.query(
+    "SELECT INDEX_NAME FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'recipes' AND INDEX_NAME = 'idx_recipes_user_id'",
+    [dbConfig.database]
+  );
+  if (!Array.isArray(indexes) || indexes.length === 0) {
+    await pool.execute("CREATE INDEX idx_recipes_user_id ON recipes(user_id)");
+  }
+
+  const [foreignKeys] = await pool.query(
+    "SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'recipes' AND CONSTRAINT_TYPE = 'FOREIGN KEY'",
+    [dbConfig.database]
+  );
+  const hasUserForeignKey = Array.isArray(foreignKeys) &&
+    foreignKeys.some((row) => row.CONSTRAINT_NAME === "fk_recipes_user");
+  if (!hasUserForeignKey) {
+    await pool.execute(`
+      ALTER TABLE recipes
+      ADD CONSTRAINT fk_recipes_user
+      FOREIGN KEY (user_id) REFERENCES users(id)
+      ON DELETE SET NULL
+    `);
+  }
 }
