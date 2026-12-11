@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кулинарная книга</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./dist/main.js"></script>
+</head>
+
+<body>
+    <header class="page-header">
+        <h1>Кулинарная книга</h1>
+        <p>Рецепты на каждый день</p>
+    </header>
+    <main>
+        <section aria-labelledby="search-title">
+            <h2 id="search-title">Найти рецепт</h2>
+            <label for="search">Название</label>
+            <input id="search" type="search" placeholder="Например, сырники">
+            <label for="category-filter">Категория</label>
+            <select id="category-filter">
+                <option value="Все">Все категории (0)</option>
+                <option value="Завтрак">Завтрак</option>
+                <option value="Обед">Обед</option>
+                <option value="Ужин">Ужин</option>
+                <option value="Десерт">Десерт</option>
+            </select>
+            <label>
+                <input id="favorites-only" type="checkbox">
+                Только избранное
+            </label>
+            <label>
+                <input id="under-thirty" type="checkbox">
+                До 30 минут
+            </label>
+            <label for="sort-by-time">Сортировка по времени приготовления</label>
+            <select id="sort-by-time">
+                <option value="none">Без сортировки</option>
+                <option value="asc">Сначала быстрые</option>
+                <option value="desc">Сначала долгие</option>
+            </select>
+            <label for="sort-key">Сортировать по:</label>
+            <select id="sort-key">
+                <option value="title">Название</option>
+                <option value="servings">Количество порций</option>
+                <option value="cookingTime">Время приготовления</option>
+            </select>
+            <label for="sort-direction">Порядок сортировки:</label>
+            <select id="sort-direction">
+                <option value="asc">По возрастанию</option>
+                <option value="desc">По убыванию</option>
+            </select>
+            <button id="clear-filters" type="button">Очистить фильтры</button>
+        </section>
+        <section aria-labelledby="add-title">
+            <h2 id="add-title">Добавить рецепт</h2>
+            <form id="recipe-form">
+                <label for="recipe-title">Название</label>
+                <input id="recipe-title" name="title" required maxlength="80">
+                <label for="recipe-category">Категория</label>
+                <select id="recipe-category" name="category" required>
+                    <option value="Завтрак">Завтрак</option>
+                    <option value="Обед">Обед</option>
+                    <option value="Ужин">Ужин</option>
+                    <option value="Десерт">Десерт</option>
+                </select>
+                <label for="recipe-servings">Количество порций</label>
+                <input id="recipe-servings" name="servings" type="number" min="1" max="30" value="2" required>
+                <label for="recipe-time">Время приготовления (мин.)</label>
+                <input id="recipe-time" name="cookingTime" type="number" min="1" max="600" value="20" required>
+                <label for="recipe-image-url">Ссылка на изображение (необязательно)</label>
+                <input id="recipe-image-url" name="imageUrl" type="url" placeholder="http://">
+                <label for="recipe-ingredients">Ингредиенты через запятую</label>
+                <textarea id="recipe-ingredients" name="ingredients" required></textarea>
+                <label for="recipe-instructions">Приготовление</label>
+                <textarea id="recipe-instructions" name="instructions" required></textarea>
+                <button id="submit-recipe" type="submit">Сохранить рецепт</button>
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+        <section aria-labelledby="edit-title">
+            <h2 id="edit-title">Редактировать рецепт</h2>
+            <form id="edit-recipe-form" hidden>
+                <input id="edit-recipe-id" type="hidden">
+                <label for="edit-recipe-title">Название</label>
+                <input id="edit-recipe-title" name="title" required maxlength="80">
+                <label for="edit-recipe-category">Категория</label>
+                <select id="edit-recipe-category" name="category" required>
+                    <option value="Завтрак">Завтрак</option>
+                    <option value="Обед">Обед</option>
+                    <option value="Ужин">Ужин</option>
+                    <option value="Десерт">Десерт</option>
+                </select>
+                <label for="edit-recipe-servings">Количество порций</label>
+                <input id="edit-recipe-servings" name="servings" type="number" min="1" max="30" required>
+                <label for="edit-recipe-time">Время приготовления (мин.)</label>
+                <input id="edit-recipe-time" name="cookingTime" type="number" min="1" max="600" required>
+                <label for="edit-recipe-ingredients">Ингредиенты через запятую</label>
+                <textarea id="edit-recipe-ingredients" name="ingredients" required></textarea>
+                <label for="edit-recipe-instructions">Приготовление</label>
+                <textarea id="edit-recipe-instructions" name="instructions" required></textarea>
+                <button type="submit">Сохранить изменения</button>
+                <button id="cancel-edit" type="button">Отмена</button>
+                <p id="edit-message" role="status"></p>
+            </form>
+        </section>
+        <section aria-labelledby="recent-recipes-title">
+            <h2 id="recent-recipes-title">Недавно просмотренные</h2>
+            <div id="recent-recipes" class="recent-recipes"></div>
+        </section>
+        <section aria-labelledby="recipes-title">
+            <h2 id="recipes-title">Рецепты</h2>
+            <button id="retry-button" type="button" hidden>Повторить</button>
+            <p id="results-count" aria-live="polite"></p>
+            <div id="recipe-list" class="recipe-grid"></div>
+            <div class="pagination" id="pagination">
+                <button type="button" id="prev-page">Назад</button>
+                <span id="page-info">Страница 1</span>
+                <button type="button" id="next-page">Вперёд</button>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

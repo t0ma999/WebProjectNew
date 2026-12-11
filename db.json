@@ -1,0 +1,105 @@
+{
+  "recipes": [
+    {
+      "id": "recipe-1",
+      "title": "Сырники",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "творог",
+        "яйцо",
+        "мука",
+        "сахар"
+      ],
+      "instructions": "Смешать ингредиенты, сформировать сырники и обжарить.",
+      "favorite": false,
+      "reviews": []
+    },
+    {
+      "id": "recipe-3",
+      "title": "Яблочный десерт",
+      "category": "Десерт",
+      "servings": 3,
+      "cookingTime": 25,
+      "ingredients": [
+        "яблоки",
+        "корица",
+        "мёд"
+      ],
+      "instructions": "Нарезать яблоки, добавить корицу и запечь.",
+      "favorite": false,
+      "reviews": []
+    },
+    {
+      "title": "фывфывфыв",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "imageUrl": "",
+      "ingredients": [
+        "фывфыв"
+      ],
+      "instructions": "фыв",
+      "favorite": false,
+      "reviews": [],
+      "id": "dSUC2Eu"
+    },
+    {
+      "title": "фывфыв",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "imageUrl": "",
+      "ingredients": [
+        "фывфыв"
+      ],
+      "instructions": "фывфыв",
+      "favorite": false,
+      "reviews": [],
+      "id": "R5bvlUT"
+    },
+    {
+      "title": "фывфыв",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "imageUrl": "",
+      "ingredients": [
+        "фыв"
+      ],
+      "instructions": "фывфыв",
+      "favorite": false,
+      "reviews": [],
+      "id": "9MaIgi3"
+    },
+    {
+      "title": "фывфыв",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "imageUrl": "",
+      "ingredients": [
+        "фывфыв"
+      ],
+      "instructions": "фывфыв",
+      "favorite": false,
+      "reviews": [],
+      "id": "2MFzIjV"
+    },
+    {
+      "title": "фывфывфыв",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "imageUrl": "",
+      "ingredients": [
+        "фывфыв"
+      ],
+      "instructions": "фывфыв",
+      "favorite": false,
+      "reviews": [],
+      "id": "mZF0p4H"
+    }
+  ]
+}
