@@ -1,5 +1,5 @@
-import type { NewRecipe, Recipe, RecipeUpdate } from "./types.js";
 import { parseRecipe, parseRecipes } from "./parse.js";
+import type { NewRecipe, Recipe, RecipeUpdate } from "./types.js";
 
 const API_URL = "http://localhost:3001/api/recipes";
 
